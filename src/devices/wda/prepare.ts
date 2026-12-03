@@ -42,11 +42,11 @@ const runnerInfoPlistPath = path.join(wdaRoot, 'WebDriverAgentRunner/Info.plist'
 const customCommandsPath = path.join(wdaRoot, 'WebDriverAgentLib/Commands/FBCustomCommands.m');
 const patchPath = path.join(
     packageRoot,
-    'Patches/appium-webdriveragent-8.9.1-absolute-touch.patch',
+    'Patches/appium-webdriveragent-16.17.7-absolute-touch.patch',
 );
 const buttonsPatchPath = path.join(
     packageRoot,
-    'Patches/appium-webdriveragent-8.9.1-sessionless-buttons.patch',
+    'Patches/appium-webdriveragent-16.17.7-sessionless-buttons.patch',
 );
 
 await Promise.all([

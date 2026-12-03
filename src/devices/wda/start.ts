@@ -2,6 +2,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import { diagnoseWdaLaunchFailure, wdaUnavailableTooLong } from './diagnostics.js';
 import { resolveDeveloperDir } from './xcode-env.js';
@@ -87,21 +88,36 @@ async function releaseDeviceLock(): Promise<void> {
 await acquireDeviceLock();
 
 const require = createRequire(import.meta.url);
-const factoryPath = path.join(driverPath, 'build/lib/device-connections-factory.js');
+const factoryPath = path.join(driverPath, 'build/lib/device/device-connections-factory.js');
 interface DeviceConnections {
     requestConnection(udid: string, localPort: number, options: {
         usePortForwarding: boolean;
         devicePort: number;
     }): Promise<void>;
-    releaseConnection(udid: string, localPort: number): void;
+    releaseConnection(udid: string, localPort: number): Promise<void>;
+}
+interface FactoryLogger {
+    info(...args: unknown[]): void;
+    debug(...args: unknown[]): void;
+    warn(...args: unknown[]): void;
+    error(...args: unknown[]): void;
 }
 interface IosUtilities {
     getConnectedDevices(): Promise<string[]>;
 }
 
-const { DEVICE_CONNECTIONS_FACTORY: deviceConnections } = require(factoryPath) as {
-    DEVICE_CONNECTIONS_FACTORY: DeviceConnections;
+const factoryLogger: FactoryLogger = {
+    info: () => {},
+    debug: () => {},
+    warn: (...args) => console.warn('[device-connections]', ...args),
+    error: (...args) => console.error('[device-connections]', ...args),
 };
+// The driver is an ES module that exports the class; instances share one
+// connection map, so a fresh instance coordinates with any other in-process user.
+const { DeviceConnectionsFactory } = await import(pathToFileURL(factoryPath).href) as {
+    DeviceConnectionsFactory: new (log: FactoryLogger) => DeviceConnections;
+};
+const deviceConnections = new DeviceConnectionsFactory(factoryLogger);
 const { utilities } = require('appium-ios-device') as { utilities: IosUtilities };
 
 const args = [
@@ -131,8 +147,11 @@ let launchFailure: string | undefined;
 function releaseForwarding(): void {
     if (!forwarding) return;
     forwarding = false;
-    deviceConnections.releaseConnection(udid, localPort);
-    deviceConnections.releaseConnection(udid, mjpegLocalPort);
+    for (const port of [localPort, mjpegLocalPort]) {
+        deviceConnections.releaseConnection(udid, port).catch((error: unknown) => {
+            console.warn(`Failed to release forwarding on port ${port}:`, error);
+        });
+    }
 }
 
 async function stopRunner(): Promise<void> {

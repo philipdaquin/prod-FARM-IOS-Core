@@ -23,6 +23,20 @@ export const DEVICE_COORDINATES = {
             like: { x: 345, y: 313 }, save: { x: 345, y: 444 }, swipe: { x: 187, startY: 550, endY: 150, durationMs: 450 },
         },
     },
+    // 414 × 896 pt (iPhone 11 / XR). Measured on a physical iPhone 11 with
+    // TikTok's feed, profile, camera and Photos picker; see src/devices/coordinates.ts.
+    iphone11: {
+        passcodeKeypad: { columnX: [114, 211, 304], rowY: [295, 466, 571, 680] },
+        tiktok: {
+            profileTab: { x: 372, y: 838 }, homeTab: { x: 41, y: 838 }, accountSwitcher: { x: 200, y: 117 },
+            create: { x: 207, y: 838 }, upload: { x: 31, y: 830 }, selectMultiple: { x: 24, y: 836 },
+            useLayout: { x: 24, y: 704 },
+            picker: { circleX: 120, columnStep: 138.5, firstY: 684, trayY: 562, rowStep: 138.5, cellX: 69, cellStep: 138.5, cellY: 735 },
+            pickerNext: { x: 306, y: 836 }, editorNext: { x: 306, y: 836 }, caption: { x: 200, y: 363 },
+            keyboardBack: { x: 30, y: 81 }, draft: { x: 108, y: 836 }, finish: { x: 306, y: 836 },
+            like: { x: 383, y: 450 }, save: { x: 383, y: 581 }, swipe: { x: 207, startY: 740, endY: 200, durationMs: 450 },
+        },
+    },
 } satisfies Record<string, TikTokCoordinates>;
 
 export type CoordinateProfile = keyof typeof DEVICE_COORDINATES;

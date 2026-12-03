@@ -3,7 +3,7 @@
 **Short answer to "can people add coordinate configs?":** not at runtime. A
 coordinate profile is a compiled constant in the source. `devices.json` only
 *selects* one that already exists. Adding a new layout means editing two files
-and redeploying. Only the `iphone8` profile ships today.
+and redeploying. Two profiles ship today: `iphone8` (375 × 667) and `iphone11` (414 × 896, iPhone 11 / XR; draft, finish and the passcode keypad are unverified, see the comment in `src/devices/coordinates.ts`).
 
 ## What a profile is
 

@@ -91,6 +91,47 @@ export const DEVICE_COORDINATES = {
             swipe: { x: 187, startY: 550, endY: 150, durationMs: 450 },
         },
     },
+    // Measured on a physical iPhone 11 (iOS 26.6) against TikTok's feed, profile
+    // switcher, camera, Photos picker and editor. NOT verified on a device:
+    // passcodeKeypad (scaled from iphone8), draft and finish (the final Post screen
+    // was not opened) and caption/keyboardBack (taken from the caption screen only).
+    iphone11: {
+        displayName: 'iPhone 11 / XR',
+        productTypes: ['iPhone12,1', 'iPhone11,8'],
+        screenSize: { width: 414, height: 896 },
+        passcodeKeypad: {
+            columnX: [114, 211, 304],
+            rowY: [295, 466, 571, 680],
+        },
+        tiktok: {
+            profileTab: { x: 372, y: 838 },
+            homeTab: { x: 41, y: 838 },
+            accountSwitcher: { x: 200, y: 117 },
+            create: { x: 207, y: 838 },
+            upload: { x: 31, y: 830 },
+            selectMultiple: { x: 24, y: 836 },
+            useLayout: { x: 24, y: 704 },
+            picker: {
+                circleX: 120,
+                columnStep: 138.5,
+                firstY: 684,
+                trayY: 562,
+                rowStep: 138.5,
+                cellX: 69,
+                cellStep: 138.5,
+                cellY: 735,
+            },
+            pickerNext: { x: 306, y: 836 },
+            editorNext: { x: 306, y: 836 },
+            caption: { x: 200, y: 363 },
+            keyboardBack: { x: 30, y: 81 },
+            draft: { x: 108, y: 836 },
+            finish: { x: 306, y: 836 },
+            like: { x: 383, y: 450 },
+            save: { x: 383, y: 581 },
+            swipe: { x: 207, startY: 740, endY: 200, durationMs: 450 },
+        },
+    },
 } satisfies Record<string, DeviceCoordinates>;
 
 export type CoordinateProfile = keyof typeof DEVICE_COORDINATES;
